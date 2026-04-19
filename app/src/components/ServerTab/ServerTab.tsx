@@ -17,12 +17,12 @@ interface SettingsTab {
 }
 
 const tabs: SettingsTab[] = [
-  { label: 'General', path: '/settings' },
-  { label: 'Generation', path: '/settings/generation' },
+  { label: '通用', path: '/settings' },
+  { label: '生成', path: '/settings/generation' },
   { label: 'GPU', path: '/settings/gpu', tauriOnly: true },
-  { label: 'Logs', path: '/settings/logs', tauriOnly: true },
-  { label: 'Changelog', path: '/settings/changelog' },
-  { label: 'About', path: '/settings/about' },
+  { label: '日志', path: '/settings/logs', tauriOnly: true },
+  { label: '更新日志', path: '/settings/changelog' },
+  { label: '关于', path: '/settings/about' },
 ];
 
 export function SettingsLayout() {

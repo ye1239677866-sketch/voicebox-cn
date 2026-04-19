@@ -66,13 +66,13 @@ export function GenerationForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Generate Speech</CardTitle>
+        <CardTitle>生成语音</CardTitle>
       </CardHeader>
       <CardContent>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div>
-              <FormLabel>Voice Profile</FormLabel>
+              <FormLabel>声音配置文件</FormLabel>
               {selectedProfile ? (
                 <div className="mt-2 p-3 border rounded-md bg-muted/50 flex items-center gap-2">
                   <Mic className="h-4 w-4 text-muted-foreground" />
@@ -81,7 +81,7 @@ export function GenerationForm() {
                 </div>
               ) : (
                 <div className="mt-2 p-3 border border-dashed rounded-md text-sm text-muted-foreground">
-                  Click on a profile card above to select a voice profile
+                  点击上方的配置卡片选择声音配置文件
                 </div>
               )}
             </div>
@@ -91,18 +91,18 @@ export function GenerationForm() {
               name="text"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Text to Speak</FormLabel>
+                  <FormLabel>要朗读的文本</FormLabel>
                   <FormControl>
                     {form.watch('engine') === 'chatterbox_turbo' ? (
                       <ParalinguisticInput
                         value={field.value}
                         onChange={field.onChange}
-                        placeholder="Enter text... type / for effects like [laugh], [sigh]"
+                        placeholder="输入文本... 输入 / 插入效果如 [laugh], [sigh]"
                         className="min-h-[150px] rounded-md border border-input bg-background px-3 py-2"
                       />
                     ) : (
                       <Textarea
-                        placeholder="Enter the text you want to generate..."
+                        placeholder="输入要生成的文本..."
                         className="min-h-[150px]"
                         {...field}
                       />
@@ -110,8 +110,8 @@ export function GenerationForm() {
                   </FormControl>
                   <FormDescription>
                     {form.watch('engine') === 'chatterbox_turbo'
-                      ? 'Max 5000 characters. Type / to insert sound effects.'
-                      : 'Max 5000 characters'}
+                      ? '最多 5000 字符。输入 / 插入音效。'
+                      : '最多 5000 字符'}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>
@@ -124,17 +124,16 @@ export function GenerationForm() {
                 name="instruct"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Delivery Instructions (optional)</FormLabel>
+                    <FormLabel>表达指令（可选）</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="e.g. Speak slowly with emphasis, Warm and friendly tone, Professional and authoritative..."
+                        placeholder="例如：慢慢说并强调重点、温暖友好的语调、专业权威的风格..."
                         className="min-h-[80px]"
                         {...field}
                       />
                     </FormControl>
                     <FormDescription>
-                      Natural language instructions to control speech delivery (tone, emotion,
-                      pace). Max 500 characters
+                      自然语言指令控制语音表达（语调、情感、语速）。最多 500 字符
                     </FormDescription>
                     <FormMessage />
                   </FormItem>
@@ -144,7 +143,7 @@ export function GenerationForm() {
 
             <div className="grid gap-4 md:grid-cols-3">
               <FormItem>
-                <FormLabel>Model</FormLabel>
+                <FormLabel>模型</FormLabel>
                 <EngineModelSelector form={form} selectedProfile={selectedProfile} />
                 <FormDescription>
                   {getEngineDescription(form.watch('engine') || 'qwen')}
@@ -158,7 +157,7 @@ export function GenerationForm() {
                   const engineLangs = getLanguageOptionsForEngine(form.watch('engine') || 'qwen');
                   return (
                     <FormItem>
-                      <FormLabel>Language</FormLabel>
+                      <FormLabel>语言</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
                           <SelectTrigger>
@@ -184,18 +183,18 @@ export function GenerationForm() {
                 name="seed"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Seed (optional)</FormLabel>
+                    <FormLabel>种子（可选）</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
-                        placeholder="Random"
+                        placeholder="随机"
                         {...field}
                         onChange={(e) =>
                           field.onChange(e.target.value ? parseInt(e.target.value, 10) : undefined)
                         }
                       />
                     </FormControl>
-                    <FormDescription>For reproducible results</FormDescription>
+                    <FormDescription>用于生成可重复的结果</FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -206,10 +205,10 @@ export function GenerationForm() {
               {isPending ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Generating...
+                  生成中...
                 </>
               ) : (
-                'Generate Speech'
+                '生成语音'
               )}
             </Button>
           </form>

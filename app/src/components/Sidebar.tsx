@@ -13,13 +13,13 @@ interface SidebarProps {
 }
 
 const tabs = [
-  { id: 'main', path: '/', icon: Volume2, label: 'Generate' },
-  { id: 'stories', path: '/stories', icon: AudioLines, label: 'Stories' },
-  { id: 'voices', path: '/voices', icon: Mic, label: 'Voices' },
-  { id: 'effects', path: '/effects', icon: Wand2, label: 'Effects' },
-  { id: 'audio', path: '/audio', icon: Speaker, label: 'Audio' },
-  { id: 'models', path: '/models', icon: Box, label: 'Models' },
-  { id: 'settings', path: '/settings', icon: Settings, label: 'Settings' },
+  { id: 'main', path: '/', icon: Volume2, label: '生成' },
+  { id: 'stories', path: '/stories', icon: AudioLines, label: '故事' },
+  { id: 'voices', path: '/voices', icon: Mic, label: '声音' },
+  { id: 'effects', path: '/effects', icon: Wand2, label: '效果' },
+  { id: 'audio', path: '/audio', icon: Speaker, label: '音频' },
+  { id: 'models', path: '/models', icon: Box, label: '模型' },
+  { id: 'settings', path: '/settings', icon: Settings, label: '设置' },
 ];
 
 export function Sidebar({ isMacOS }: SidebarProps) {
@@ -102,7 +102,7 @@ export function Sidebar({ isMacOS }: SidebarProps) {
             to="/settings"
             className="text-[9px] font-semibold tracking-wide uppercase px-2 py-0.5 rounded-full bg-accent/15 text-accent hover:bg-accent/25 transition-colors"
           >
-            Update
+            更新
           </Link>
         )}
       </div>

@@ -44,10 +44,10 @@ export function EffectsList() {
     <div className="flex flex-col h-full min-h-0">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold">Effects</h2>
+        <h2 className="text-lg font-semibold">效果</h2>
         <Button variant="outline" size="sm" className="h-8 gap-1.5" onClick={handleCreateNew}>
           <Plus className="h-3.5 w-3.5" />
-          New Preset
+          新建预设
         </Button>
       </div>
 
@@ -57,7 +57,7 @@ export function EffectsList() {
         {builtIn.length > 0 && (
           <div>
             <div className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider mb-2 px-1">
-              Built-in
+              内置
             </div>
             <div className="space-y-1.5">
               {builtIn.map((preset) => (
@@ -76,7 +76,7 @@ export function EffectsList() {
         {userPresets.length > 0 && (
           <div>
             <div className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider mb-2 px-1">
-              Custom
+              自定义
             </div>
             <div className="space-y-1.5">
               {userPresets.map((preset) => (
@@ -95,15 +95,15 @@ export function EffectsList() {
         {isCreatingNew && (
           <div>
             <div className="text-[11px] text-muted-foreground font-medium uppercase tracking-wider mb-2 px-1">
-              New
+              新建
             </div>
             <div className="rounded-xl border-2 border-accent/40 bg-accent/5 p-3">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-accent" />
-                <span className="text-sm font-medium">Unsaved Preset</span>
+                <span className="text-sm font-medium">未保存的预设</span>
               </div>
               <p className="text-xs text-muted-foreground mt-1">
-                Configure effects in the panel on the right.
+                在右侧面板中配置效果。
               </p>
             </div>
           </div>
@@ -142,16 +142,16 @@ function PresetCard({
         <span className="text-sm font-medium truncate">{preset.name}</span>
         {preset.is_builtin && (
           <span className="text-[10px] bg-muted text-muted-foreground px-1.5 py-0.5 rounded-full shrink-0">
-            built-in
+            内置
           </span>
         )}
       </div>
       <p className="text-xs text-muted-foreground mt-1 line-clamp-1 pl-6">
-        {preset.description || 'No description'}
+        {preset.description || '无描述'}
       </p>
       <div className="flex items-center gap-2 mt-1.5 pl-6">
         <span className="text-[10px] text-muted-foreground">
-          {effectCount} effect{effectCount !== 1 ? 's' : ''}
+          {effectCount} 个效果
         </span>
         <span className="text-[10px] text-muted-foreground/50">
           {preset.effects_chain

@@ -30,13 +30,13 @@ const ENGINE_OPTIONS = [
 ] as const;
 
 const ENGINE_DESCRIPTIONS: Record<string, string> = {
-  qwen: 'Multi-language, two sizes',
-  qwen_custom_voice: '9 preset voices, instruct control',
-  luxtts: 'Fast, English-focused',
-  chatterbox: '23 languages, incl. Hebrew',
-  chatterbox_turbo: 'English, [laugh] [cough] tags',
-  tada: 'HumeAI, 700s+ coherent audio',
-  kokoro: '82M params, CPU realtime, 8 langs',
+  qwen: '多语言，两种尺寸',
+  qwen_custom_voice: '9 种预设声音，指令控制',
+  luxtts: '快速，专注英语',
+  chatterbox: '23 种语言，包括希伯来语',
+  chatterbox_turbo: '英语，支持 [laugh] [cough] 标签',
+  tada: 'HumeAI，700秒+ 连贯音频',
+  kokoro: '82M 参数，CPU 实时，8 种语言',
 };
 
 /** Engines that only support English and should force language to 'en' on select. */

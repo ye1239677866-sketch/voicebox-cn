@@ -41,26 +41,26 @@ function isPortInUseError(error: unknown): boolean {
 }
 
 const LOADING_MESSAGES = [
-  'Warming up tensors...',
-  'Calibrating synthesizer engine...',
-  'Initializing voice models...',
-  'Loading neural networks...',
-  'Preparing audio pipelines...',
-  'Optimizing waveform generators...',
-  'Tuning frequency analyzers...',
-  'Building voice embeddings...',
-  'Configuring text-to-speech cores...',
-  'Syncing audio buffers...',
-  'Establishing model connections...',
-  'Preprocessing training data...',
-  'Validating voice samples...',
-  'Compiling inference engines...',
-  'Mapping phoneme sequences...',
-  'Aligning prosody parameters...',
-  'Activating speech synthesis...',
-  'Fine-tuning acoustic models...',
-  'Preparing voice cloning matrices...',
-  'Initializing Qwen TTS framework...',
+  '预热张量中...',
+  '校准合成引擎...',
+  '初始化语音模型...',
+  '加载神经网络...',
+  '准备音频管道...',
+  '优化波形生成器...',
+  '调谐频率分析器...',
+  '构建声音嵌入...',
+  '配置文本转语音核心...',
+  '同步音频缓冲区...',
+  '建立模型连接...',
+  '预处理训练数据...',
+  '验证语音样本...',
+  '编译推理引擎...',
+  '映射音素序列...',
+  '对齐韵律参数...',
+  '激活语音合成...',
+  '微调声学模型...',
+  '准备声音克隆矩阵...',
+  '初始化 Qwen TTS 框架...',
 ];
 
 function App() {
@@ -237,7 +237,7 @@ function App() {
           </div>
           {startupError ? (
             <div className="animate-fade-in-delayed max-w-md mx-auto space-y-3">
-              <p className="text-lg font-medium text-destructive">Server startup failed</p>
+              <p className="text-lg font-medium text-destructive">服务器启动失败</p>
               <p className="text-sm text-muted-foreground">{startupError}</p>
               <button
                 type="button"
@@ -249,7 +249,7 @@ function App() {
                   window.location.reload();
                 }}
               >
-                Retry
+                重试
               </button>
             </div>
           ) : (
