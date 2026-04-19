@@ -184,7 +184,7 @@ function RecordPanel() {
               Start Recording
             </div>
             <p className="text-xs text-muted-foreground text-center">
-              Click to record from your microphone.
+              点击从麦克风录制。
               <br />
               Maximum duration: 30 seconds.
             </p>
@@ -207,7 +207,7 @@ function RecordPanel() {
               <div className="h-3 w-3 rounded-sm bg-accent-foreground" />
               Stop Recording
             </div>
-            <p className="text-xs text-muted-foreground">{formatTime(30 - elapsed)} remaining</p>
+            <p className="text-xs text-muted-foreground">{formatTime(30 - elapsed)} 剩余</p>
           </motion.div>
         )}
 
@@ -292,7 +292,7 @@ function SystemPanel() {
               Start Capture
             </div>
             <p className="text-xs text-muted-foreground text-center">
-              Capture audio playing on your system.
+              捕获系统播放的音频。
               <br />
               Maximum duration: 30 seconds.
             </p>
@@ -315,7 +315,7 @@ function SystemPanel() {
               <div className="h-3 w-3 rounded-sm bg-accent-foreground" />
               Stop Capture
             </div>
-            <p className="text-xs text-muted-foreground">{formatTime(30 - elapsed)} remaining</p>
+            <p className="text-xs text-muted-foreground">{formatTime(30 - elapsed)} 剩余</p>
           </motion.div>
         )}
 
@@ -389,7 +389,7 @@ export function VoiceCreator() {
             <p className="text-muted-foreground mb-6">
               Three ways to capture a voice sample. Upload a clip, record from your microphone, or
               capture audio playing on your system. Voicebox clones the voice from as little as 3
-              seconds of audio.
+              声音。
             </p>
             <div className="space-y-3">
               <div className="flex items-start gap-3">
@@ -408,7 +408,7 @@ export function VoiceCreator() {
                   <Mic className="h-4 w-4 text-accent" />
                 </div>
                 <div>
-                  <div className="text-sm font-medium">Record from microphone</div>
+                  <div className="text-sm font-medium">麦克风录制</div>
                   <div className="text-xs text-muted-foreground">
                     Live waveform preview while you record. Up to 30 seconds.
                   </div>
@@ -419,9 +419,9 @@ export function VoiceCreator() {
                   <Monitor className="h-4 w-4 text-accent" />
                 </div>
                 <div>
-                  <div className="text-sm font-medium">System audio capture</div>
+                  <div className="text-sm font-medium">系统音频捕获</div>
                   <div className="text-xs text-muted-foreground">
-                    Clone a voice from a YouTube video, podcast, or any app playing audio.
+                    从 YouTube 视频、播客或任何播放音频的应用中克隆声音。
                   </div>
                 </div>
               </div>

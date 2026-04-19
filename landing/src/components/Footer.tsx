@@ -21,7 +21,7 @@ export function Footer() {
               <span className="text-sm font-semibold">Voicebox</span>
             </div>
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              Open source voice cloning studio. Local-first, free forever.
+              开源语音克隆工作室。本地优先，永久免费。
             </p>
             <a
               href={DONATE_URL}
@@ -31,27 +31,27 @@ export function Footer() {
               aria-label="Donate via Buy Me a Coffee"
             >
               <Coffee className="h-4 w-4 text-[#FFDD00]" />
-              <span className="text-[13px] font-medium">Donate</span>
+              <span className="text-[13px] font-medium">捐赠</span>
             </a>
           </div>
 
           {/* Product */}
           <div>
-            <h4 className="text-sm font-semibold mb-3">Product</h4>
+            <h4 className="text-sm font-semibold mb-3">产品</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <a href="#features" className="hover:text-foreground transition-colors">
-                  Features
+                  功能
                 </a>
               </li>
               <li>
                 <a href="/download" className="hover:text-foreground transition-colors">
-                  Download
+                  下载
                 </a>
               </li>
               <li>
                 <a href="#about" className="hover:text-foreground transition-colors">
-                  About
+                  关于
                 </a>
               </li>
             </ul>
@@ -59,7 +59,7 @@ export function Footer() {
 
           {/* Resources */}
           <div>
-            <h4 className="text-sm font-semibold mb-3">Resources</h4>
+            <h4 className="text-sm font-semibold mb-3">资源</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <Link
@@ -68,7 +68,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-foreground transition-colors"
                 >
-                  Documentation
+                  文档
                 </Link>
               </li>
               <li>
@@ -78,7 +78,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-foreground transition-colors"
                 >
-                  Source Code
+                  源代码
                 </Link>
               </li>
               <li>
@@ -88,7 +88,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-foreground transition-colors"
                 >
-                  Releases
+                  版本发布
                 </Link>
               </li>
               <li>
@@ -106,7 +106,7 @@ export function Footer() {
 
           {/* Also by */}
           <div>
-            <h4 className="text-sm font-semibold mb-3">Also By</h4>
+            <h4 className="text-sm font-semibold mb-3">其他作品</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
                 <a
@@ -134,7 +134,7 @@ export function Footer() {
 
         <div className="border-t border-border pt-6">
           <p className="text-center text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} Voicebox. Open source under MIT license.
+            &copy; {new Date().getFullYear()} Voicebox. MIT 许可证开源。
           </p>
         </div>
       </div>

@@ -137,7 +137,7 @@ export default function DownloadPage() {
             className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to voicebox.sh
+            返回首页
           </Link>
         </div>
       </header>
@@ -161,19 +161,19 @@ export default function DownloadPage() {
                 </h1>
                 <p className="text-lg text-muted-foreground">
                   {activeMeta
-                    ? `Downloading Voicebox for ${activeMeta.label} (${activeMeta.description}). Check your downloads folder.`
+                    ? `正在下载 Voicebox ${activeMeta.label} (${activeMeta.description}). 请查看下载文件夹。`
                     : 'Check your downloads folder for Voicebox.'}
                 </p>
               </>
             ) : (
               <>
                 <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-foreground mb-4">
-                  {linksError ? "We couldn't load the latest release." : 'Download Voicebox'}
+                  {linksError ? "无法加载最新版本。" : 'Download Voicebox'}
                 </h1>
                 <p className="text-lg text-muted-foreground">
                   {linksError
-                    ? 'Our release server is temporarily unreachable. Please try again in a moment.'
-                    : 'Pick your platform to get started.'}
+                    ? '版本服务器暂时无法访问，请稍后重试。'
+                    : '选择你的平台开始。'}
                 </p>
               </>
             )}
@@ -191,9 +191,9 @@ export default function DownloadPage() {
                 rel="noopener noreferrer"
                 className="text-accent underline underline-offset-2 hover:text-accent/80"
               >
-                browse releases on GitHub
+                在 GitHub 浏览版本
               </a>
-              {' '}and grab the build for your platform manually.
+              {' '}手动下载适合你平台的构建。
             </p>
           </div>
         ) : (

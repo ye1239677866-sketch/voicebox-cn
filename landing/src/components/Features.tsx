@@ -172,7 +172,7 @@ function MiniWaveform({ seed, color }: { seed: number; color: string }) {
   );
 }
 
-// ─── Animation: Stories Editor ───────────────────────────────────────────────
+// ─── Animation: 故事编辑器 ───────────────────────────────────────────────
 
 // Clip shape: id, profile, track, left (px out of 220), width (px), waveform seed
 type DemoClip = { id: string; profile: string; track: number; x: number; w: number; seed: number };
@@ -192,7 +192,7 @@ type Action = { label: string; apply: (clips: DemoClip[]) => DemoClip[] };
 
 const ACTIONS: Action[] = [
   // 0 — move Jarvis clip earlier
-  { label: 'Move clip', apply: (c) => c.map((cl) => (cl.id === 'b1' ? { ...cl, x: 55 } : cl)) },
+  { label: '移动片段', apply: (c) => c.map((cl) => (cl.id === 'b1' ? { ...cl, x: 55 } : cl)) },
   // 1 — split Morgan's first clip into two with visible gap
   {
     label: 'Split clip',
@@ -219,7 +219,7 @@ const ACTIONS: Action[] = [
     },
   },
   // 2 — trim Scarlett's second clip shorter
-  { label: 'Trim clip', apply: (c) => c.map((cl) => (cl.id === 'a2' ? { ...cl, w: 25 } : cl)) },
+  { label: '修剪片段', apply: (c) => c.map((cl) => (cl.id === 'a2' ? { ...cl, w: 25 } : cl)) },
   // 3 — duplicate Jarvis to track 0
   {
     label: 'Duplicate',
@@ -457,8 +457,8 @@ function EffectsAnimation() {
   const effects = [
     { name: 'Pitch Shift', param: '-3 semitones', color: '#3b82f6' },
     { name: 'Reverb', param: 'Room 0.7', color: '#8b5cf6' },
-    { name: 'Compressor', param: '-15 dB', color: '#ec4899' },
-    { name: 'Low-Pass', param: '6000 Hz', color: '#14b8a6' },
+    { name: '压缩器', param: '-15 dB', color: '#ec4899' },
+    { name: '低通滤波', param: '6000 Hz', color: '#14b8a6' },
   ];
 
   // Waveform bars — original shape
@@ -588,10 +588,10 @@ function LocalRemoteAnimation() {
             transition={{ duration: 0.3 }}
           />
           <span className="text-[9px] text-ink-faint font-mono">
-            {mode === 0 ? 'Metal acceleration active' : 'Connected to 192.168.1.50'}
+            {mode === 0 ? 'Metal 加速已激活' : '已连接到 192.168.1.50'}
           </span>
           <span className="text-[8px] text-ink-faint/60 font-mono">
-            {mode === 0 ? 'VRAM: 8.2 / 16.0 GB' : 'Latency: 12ms | CUDA'}
+            {mode === 0 ? '显存: 8.2 / 16.0 GB' : '延迟: 12ms | CUDA'}
           </span>
         </div>
       </div>
@@ -603,7 +603,7 @@ function LocalRemoteAnimation() {
 
 function TranscriptionAnimation() {
   const [charIndex, setCharIndex] = useState(0);
-  const text = 'The quick brown fox jumps over the lazy dog near the riverbank.';
+  const text = '快速的棕色狐狸跳过了河边的懒狗。';
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -762,14 +762,14 @@ function UnlimitedLengthAnimation() {
 
 const FEATURES = [
   {
-    title: 'Near-Perfect Voice Cloning',
+    title: '近乎完美的声音克隆',
     description:
       'Multiple TTS engines for exceptional voice quality. Clone any voice from a few seconds of audio with natural intonation and emotion.',
     icon: Mic,
     animation: VoiceCloningAnimation,
   },
   {
-    title: 'Stories Editor',
+    title: '故事编辑器',
     description:
       'Create multi-voice narratives with a timeline-based editor. Arrange tracks, trim clips, and mix conversations between characters.',
     icon: AudioLines,
@@ -778,7 +778,7 @@ const FEATURES = [
   {
     title: 'Audio Effects Pipeline',
     description:
-      'Apply pitch shift, reverb, delay, compression, and more — then save as presets. Preview effects live and set defaults per voice profile.',
+      '应用变调、混响、延迟、压缩等效果——保存为预设。实时预览，为每个声音配置默认效果。',
     icon: Sparkles,
     animation: EffectsAnimation,
   },
@@ -792,14 +792,14 @@ const FEATURES = [
   {
     title: 'Audio Transcription',
     description:
-      'Powered by Whisper for accurate speech-to-text. Automatically extract reference text from voice samples.',
+      '基于 Whisper 的精准语音转文字。自动从语音样本提取参考文本。',
     icon: MessageSquareText,
     animation: TranscriptionAnimation,
   },
   {
     title: 'Unlimited Generation Length',
     description:
-      'Generate up to 50,000 characters in one go. Text is auto-split at sentence boundaries, generated per-chunk, and crossfaded seamlessly.',
+      '一次生成最多 50,000 字符。文本在句子边界自动分割，分块生成，无缝交叉淡入淡出。',
     icon: TextCursorInput,
     animation: UnlimitedLengthAnimation,
   },
@@ -841,7 +841,7 @@ export function Features() {
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Everything you need to clone voices, generate speech, and produce multi-voice content —
-            running entirely on your machine.
+            全部在你的机器上运行。
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

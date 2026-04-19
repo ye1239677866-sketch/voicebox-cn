@@ -91,7 +91,7 @@ export function Navbar() {
             aria-label="Donate via Buy Me a Coffee"
           >
             <Coffee className="h-4 w-4 text-[#FFDD00]" />
-            <span className="text-[13px] font-medium">Donate</span>
+            <span className="text-[13px] font-medium">捐赠</span>
           </a>
           <a
             href={GITHUB_REPO}
@@ -100,7 +100,7 @@ export function Navbar() {
             className="flex items-center gap-2 rounded-lg border border-border/60 bg-card/60 px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground hover:border-border"
           >
             <Github className="h-4 w-4" />
-            <span className="text-[13px] font-medium">Star</span>
+            <span className="text-[13px] font-medium">星标</span>
             {starCount !== null && (
               <span className="border-l border-border/60 pl-2 text-[13px] font-semibold text-foreground">
                 {formatStarCount(starCount)}

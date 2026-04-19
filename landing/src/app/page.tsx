@@ -67,7 +67,7 @@ export default function Home() {
 					{/* Headline */}
 					<div className="fade-in relative" style={{animationDelay: "100ms"}}>
 						<h1 className="text-5xl font-bold tracking-tighter leading-[0.9] text-foreground md:text-7xl lg:text-8xl">
-							Clone any voice, in seconds.
+							几秒内克隆任意声音。
 						</h1>
 					</div>
 
@@ -76,10 +76,10 @@ export default function Home() {
 						className="fade-in mx-auto mt-6 max-w-2xl text-lg text-muted-foreground md:text-xl"
 						style={{animationDelay: "200ms"}}
 					>
-						Open source voice cloning studio with support for multiple TTS
-						engines. Clone any voice, generate natural speech, and compose
-						multi-voice projects. All running{" "}
-						<b className="text-white">locally on your machine.</b>
+						开源语音克隆工作室，支持多种 TTS
+						引擎。克隆任意声音，生成自然语音，
+						创作多角色项目。全部{" "}
+						<b className="text-white">在本地运行。</b>
 					</p>
 
 					{/* CTAs */}
@@ -104,7 +104,7 @@ export default function Home() {
 						</a>
 					</div>
 
-					{/* Version + downloads */}
+					{/* Version + 次下载 */}
 					<p
 						className="fade-in mt-4 text-xs text-muted-foreground/50"
 						style={{animationDelay: "400ms"}}
@@ -112,7 +112,7 @@ export default function Home() {
 						{version ?? ""}
 						{version && totalDownloads != null ? " \u00b7 " : ""}
 						{totalDownloads != null
-							? `${totalDownloads.toLocaleString()} downloads`
+							? `${totalDownloads.toLocaleString()} 次下载`
 							: ""}
 						{version || totalDownloads != null ? " \u00b7 " : ""}
 						macOS, Windows, Linux
@@ -142,11 +142,11 @@ export default function Home() {
 				<div className="mx-auto max-w-5xl px-6">
 					<div className="text-center mb-14">
 						<h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl mb-4">
-							Multi-Engine Architecture
+							多引擎架构
 						</h2>
 						<p className="text-muted-foreground max-w-2xl mx-auto">
-							Choose the right model for every job. All models run locally on
-							your hardware — download once, use forever.
+							选择合适的模型。所有模型都在本地运行
+							你的硬件上——一次下载，永久使用。
 						</p>
 					</div>
 
@@ -172,8 +172,8 @@ export default function Home() {
 								</div>
 							</div>
 							<p className="text-sm text-muted-foreground leading-relaxed mb-4">
-								High-quality multilingual voice cloning with natural prosody.
-								The only engine with delivery instructions — control tone, pace,
+								高质量多语言语音克隆，自然韵律。
+								唯一支持语气指令的引擎——用自然语言控制语调、
 								and emotion with natural language.
 							</p>
 							<div className="flex flex-wrap gap-2">
@@ -183,7 +183,7 @@ export default function Home() {
 								</span>
 								<span className="flex items-center gap-1 text-[11px] text-muted-foreground/70">
 									<MessageSquare className="h-3 w-3" />
-									Delivery instructions
+									语气指令
 								</span>
 							</div>
 						</div>
@@ -196,19 +196,19 @@ export default function Home() {
 										Chatterbox
 									</h3>
 									<span className="text-xs text-muted-foreground/60">
-										by Resemble AI
+										Resemble AI
 									</span>
 								</div>
 							</div>
 							<p className="text-sm text-muted-foreground leading-relaxed mb-4">
 								Production-grade voice cloning with the broadest language
-								support. 23 languages with zero-shot cloning and emotion
+								support. 23 种语言 with zero-shot cloning and emotion
 								exaggeration control.
 							</p>
 							<div className="flex flex-wrap gap-2">
 								<span className="flex items-center gap-1 text-[11px] text-muted-foreground/70">
 									<Languages className="h-3 w-3" />
-									23 languages
+									23 种语言
 								</span>
 							</div>
 						</div>
@@ -221,7 +221,7 @@ export default function Home() {
 										Chatterbox Turbo
 									</h3>
 									<span className="text-xs text-muted-foreground/60">
-										by Resemble AI
+										Resemble AI
 									</span>
 								</div>
 								<span className="text-[10px] px-2 py-0.5 rounded-full border border-border bg-background text-muted-foreground">
@@ -229,8 +229,8 @@ export default function Home() {
 								</span>
 							</div>
 							<p className="text-sm text-muted-foreground leading-relaxed mb-4">
-								Lightweight and fast. Supports paralinguistic tags — embed
-								[laugh], [sigh], [gasp] and more directly in your text for
+								轻量快速。支持副语言标签——在文本中
+								[laugh], [sigh], [gasp] and more 嵌入
 								expressive, natural speech.
 							</p>
 							<div className="flex flex-wrap gap-2">
@@ -240,7 +240,7 @@ export default function Home() {
 								</span>
 								<span className="flex items-center gap-1 text-[11px] text-muted-foreground/70">
 									<MessageSquare className="h-3 w-3" />
-									[laugh] [sigh] tags
+									[laugh] [sigh] 标签
 								</span>
 							</div>
 						</div>
@@ -253,19 +253,19 @@ export default function Home() {
 										LuxTTS
 									</h3>
 									<span className="text-xs text-muted-foreground/60">
-										by ZipVoice
+										ZipVoice
 									</span>
 								</div>
 							</div>
 							<p className="text-sm text-muted-foreground leading-relaxed mb-4">
-								Ultra-fast, CPU-friendly voice cloning at 48kHz. Exceeds 150x
-								realtime on CPU with ~1GB VRAM. The fastest engine for quick
+								超快速、CPU 友好的 48kHz 语音克隆。CPU 上超过 150 倍
+								实时速度，仅需约 1GB 显存。快速迭代的首选引擎。
 								iterations.
 							</p>
 							<div className="flex flex-wrap gap-2">
 								<span className="flex items-center gap-1 text-[11px] text-muted-foreground/70">
 									<Zap className="h-3 w-3" />
-									150x realtime
+									150 倍实时
 								</span>
 								<span className="flex items-center gap-1 text-[11px] text-muted-foreground/70">
 									48kHz output
@@ -295,9 +295,9 @@ export default function Home() {
 							</div>
 							<p className="text-sm text-muted-foreground leading-relaxed mb-4">
 								Nine premium preset speakers with natural-language style
-								control. Tell the model how to deliver — "speak slowly with
-								warmth", "authoritative and clear" — and it adapts tone,
-								emotion, and pace.
+								控制。告诉模型如何表达——"缓慢温暖地说话"
+								、"权威清晰"——它会调整语调、
+								情感和节奏。
 							</p>
 							<div className="flex flex-wrap gap-2">
 								<span className="flex items-center gap-1 text-[11px] text-muted-foreground/70">
@@ -335,8 +335,8 @@ export default function Home() {
 								</div>
 							</div>
 							<p className="text-sm text-muted-foreground leading-relaxed mb-4">
-								Speech-language model with text-acoustic dual alignment. Built
-								for long-form generation — produces 700s+ of coherent audio
+								语音语言模型，文本-声学双重对齐。专为
+								长篇生成设计——可生成 700 秒以上的连贯音频，
 								without drift. Multilingual at 3B, English-focused at 1B.
 							</p>
 							<div className="flex flex-wrap gap-2">
@@ -345,7 +345,7 @@ export default function Home() {
 									10 languages
 								</span>
 								<span className="flex items-center gap-1 text-[11px] text-muted-foreground/70">
-									Long-form coherent
+									长篇连贯
 								</span>
 							</div>
 						</div>
@@ -366,14 +366,14 @@ export default function Home() {
 								</span>
 							</div>
 							<p className="text-sm text-muted-foreground leading-relaxed mb-4">
-								Tiny 82M-parameter TTS that runs at CPU realtime with negligible
+								Tiny 82M-parameter TTS that runs at CPU 实时 with negligible
 								VRAM. Pre-built voice styles instead of cloning — pick a voice,
 								type, generate. Smallest footprint of any engine.
 							</p>
 							<div className="flex flex-wrap gap-2">
 								<span className="flex items-center gap-1 text-[11px] text-muted-foreground/70">
 									<Zap className="h-3 w-3" />
-									CPU realtime
+									CPU 实时
 								</span>
 								<span className="flex items-center gap-1 text-[11px] text-muted-foreground/70">
 									Preset voices
@@ -389,10 +389,10 @@ export default function Home() {
 				<div className="mx-auto max-w-4xl px-6">
 					<div className="text-center mb-12">
 						<h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl mb-4">
-							Download Voicebox
+							下载 Voicebox
 						</h2>
 						<p className="text-muted-foreground">
-							Available for macOS, Windows, and Linux. No dependencies required.
+							支持 macOS、Windows 和 Linux。无需依赖。
 						</p>
 					</div>
 
@@ -446,7 +446,7 @@ export default function Home() {
 							<div className="ml-4">
 								<div className="text-sm font-medium">Linux</div>
 								<div className="text-xs text-muted-foreground">
-									Build from source
+									从源码构建
 								</div>
 							</div>
 						</a>

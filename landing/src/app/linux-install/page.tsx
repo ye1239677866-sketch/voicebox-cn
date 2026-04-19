@@ -4,8 +4,8 @@ import { Navbar } from '@/components/Navbar';
 import { GITHUB_REPO } from '@/lib/constants';
 
 export const metadata: Metadata = {
-  title: 'Linux Install - Voicebox',
-  description: 'Build Voicebox from source on Linux. Clone, setup, and build in three commands.',
+  title: 'Linux 安装 - Voicebox',
+  description: '在 Linux 上从源码构建 Voicebox。克隆、设置、构建，三步完成。',
 };
 
 export default function LinuxInstall() {
@@ -15,19 +15,18 @@ export default function LinuxInstall() {
 
       <section className="relative pt-32 pb-24">
         <div className="mx-auto max-w-2xl px-6">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">Install on Linux</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">在 Linux 上安装</h1>
 
           <p className="mt-4 text-muted-foreground">
-            We&apos;re currently working through CI issues that prevent us from shipping a reliable
-            pre-built binary for Linux. In the meantime, building from source is straightforward and
-            takes just a few minutes.
+            我们正在解决 CI 问题，暂时无法提供可靠的 Linux 预编译二进制文件。
+            在此期间，从源码构建非常简单，只需几分钟。
           </p>
 
           <div className="mt-10 space-y-6">
             {/* Prerequisites */}
             <div>
               <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">
-                Prerequisites
+                前置条件
               </h2>
               <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
                 <li>
@@ -59,8 +58,8 @@ export default function LinuxInstall() {
                   >
                     just
                   </a>{' '}
-                  — install via{' '}
-                  <code className="text-xs bg-muted px-1.5 py-0.5 rounded">cargo install just</code>
+                  — 通过{' '}
+                  <code className="text-xs bg-muted px-1.5 py-0.5 rounded">cargo install just</code> 安装
                 </li>
                 <li>
                   <a
@@ -73,14 +72,14 @@ export default function LinuxInstall() {
                   </a>
                 </li>
                 <li>
-                  Tauri system deps —{' '}
+                  Tauri 系统依赖 —{' '}
                   <a
                     href="https://v2.tauri.app/start/prerequisites/#linux"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-foreground hover:underline"
                   >
-                    see Tauri docs
+                    查看 Tauri 文档
                   </a>
                 </li>
               </ul>
@@ -89,30 +88,30 @@ export default function LinuxInstall() {
             {/* Steps */}
             <div>
               <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">
-                Build from source
+                从源码构建
               </h2>
               <div className="space-y-3">
                 <div className="rounded-lg border border-border bg-card/60 p-4 font-mono text-sm">
-                  <div className="text-muted-foreground select-none"># Clone the repo</div>
+                  <div className="text-muted-foreground select-none"># 克隆仓库</div>
                   <div>git clone https://github.com/jamiepine/voicebox.git</div>
                   <div>cd voicebox</div>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card/60 p-4 font-mono text-sm">
                   <div className="text-muted-foreground select-none">
-                    # Install all dependencies (Python venv, JS deps, etc.)
+                    # 安装所有依赖（Python venv、JS 依赖等）
                   </div>
                   <div>just setup</div>
                 </div>
 
                 <div className="rounded-lg border border-border bg-card/60 p-4 font-mono text-sm">
-                  <div className="text-muted-foreground select-none"># Build the app</div>
+                  <div className="text-muted-foreground select-none"># 构建应用</div>
                   <div>just build</div>
                 </div>
               </div>
 
               <p className="mt-4 text-sm text-muted-foreground">
-                The built app will be in{' '}
+                构建的应用位于{' '}
                 <code className="text-xs bg-muted px-1.5 py-0.5 rounded">
                   tauri/src-tauri/target/release/bundle/
                 </code>
@@ -122,11 +121,11 @@ export default function LinuxInstall() {
             {/* Dev mode */}
             <div>
               <h2 className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-3">
-                Or run in dev mode
+                或以开发模式运行
               </h2>
               <div className="rounded-lg border border-border bg-card/60 p-4 font-mono text-sm">
                 <div className="text-muted-foreground select-none">
-                  # Start the dev server with hot reload
+                  # 启动开发服务器（支持热重载）
                 </div>
                 <div>just dev</div>
               </div>
@@ -141,7 +140,7 @@ export default function LinuxInstall() {
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
-              GitHub Repo
+              GitHub 仓库
             </a>
             <a
               href={`${GITHUB_REPO}/issues`}
@@ -149,7 +148,7 @@ export default function LinuxInstall() {
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
-              Report an issue
+              报告问题
             </a>
             <a
               href={`${GITHUB_REPO}/blob/main/CONTRIBUTING.md`}
@@ -157,7 +156,7 @@ export default function LinuxInstall() {
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors"
             >
-              Contributing guide
+              贡献指南
             </a>
           </div>
         </div>

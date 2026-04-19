@@ -47,7 +47,7 @@ export function GeneralPage() {
     setServerUrl(data.serverUrl);
     form.reset(data);
     toast({
-      title: 'Server URL updated',
+      title: '服务器地址 updated',
       description: `Connected to ${data.serverUrl}`,
     });
   }
@@ -63,7 +63,7 @@ export function GeneralPage() {
         >
           <Book className="h-5 w-5 shrink-0 text-accent" strokeWidth={2.5} />
           <div className="min-w-0 flex-1">
-            <div className="text-sm font-medium">Read the Docs</div>
+            <div className="text-sm font-medium">阅读文档</div>
             <div className="text-xs text-muted-foreground">docs.voicebox.sh</div>
           </div>
           <ArrowUpRight className="h-4 w-4 text-muted-foreground/40 group-hover:text-muted-foreground transition-colors" />
@@ -92,8 +92,8 @@ export function GeneralPage() {
 
       <SettingSection>
         <SettingRow
-          title="Server URL"
-          description="The address of your voicebox backend server."
+          title="服务器地址"
+          description="Voicebox 后端服务器地址。"
           action={
             <ConnectionStatus health={health} isLoading={isLoading} healthError={healthError} />
           }
@@ -122,8 +122,8 @@ export function GeneralPage() {
         </SettingRow>
 
         <SettingRow
-          title="Keep server running when app closes"
-          description="The server will continue running in the background after closing the app."
+          title="关闭应用时保持服务器运行"
+          description="关闭应用后服务器将继续在后台运行。"
           htmlFor="keepServerRunning"
           action={
             <Toggle
@@ -196,7 +196,7 @@ function ConnectionStatus({
     return (
       <div className="flex items-center gap-2 rounded-full border border-border/60 px-3 py-1">
         <Loader2 className="h-3 w-3 animate-spin text-muted-foreground" />
-        <span className="text-xs text-muted-foreground">Connecting</span>
+        <span className="text-xs text-muted-foreground">连接中</span>
       </div>
     );
   }
@@ -207,7 +207,7 @@ function ConnectionStatus({
           <span className="absolute inline-flex h-full w-full rounded-full bg-destructive/40" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-destructive" />
         </span>
-        <span className="text-xs text-destructive">Offline</span>
+        <span className="text-xs text-destructive">离线</span>
       </div>
     );
   }
@@ -218,7 +218,7 @@ function ConnectionStatus({
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent/60" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-accent shadow-[0_0_6px_1px_hsl(var(--accent)/0.5)]" />
         </span>
-        <span className="text-xs text-muted-foreground">Online</span>
+        <span className="text-xs text-muted-foreground">在线</span>
       </div>
     );
   }

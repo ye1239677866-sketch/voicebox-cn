@@ -200,7 +200,7 @@ function ChangelogEntryCard({ entry }: { entry: ChangelogEntry }) {
           onClick={() => setExpanded(!expanded)}
           className="text-xs text-accent hover:underline mt-2"
         >
-          {expanded ? 'Show less' : 'Show more'}
+          {expanded ? 'Show less' : '展开'}
         </button>
       )}
     </div>

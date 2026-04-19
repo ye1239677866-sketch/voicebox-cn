@@ -64,7 +64,7 @@ function GpuInfoCard({ health }: { health: HealthResponse }) {
           <Cpu className="h-5 w-5 shrink-0 text-muted-foreground" />
         )}
         <div className="flex-1 min-w-0 space-y-0.5">
-          <div className="text-sm font-medium">{hasGpu ? gpuName : 'CPU Only'}</div>
+          <div className="text-sm font-medium">{hasGpu ? gpuName : '仅 CPU'}</div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             {hasGpu ? (
               <>
@@ -83,7 +83,7 @@ function GpuInfoCard({ health }: { health: HealthResponse }) {
                 )}
               </>
             ) : (
-              <span>No GPU acceleration detected</span>
+              <span>未检测到 GPU 加速</span>
             )}
           </div>
         </div>
@@ -282,7 +282,7 @@ export function GpuPage() {
       {!hasNativeGpu && !isCurrentlyCuda && (
         <SettingSection
           title="CUDA Backend"
-          description="NVIDIA GPU acceleration via a downloadable CUDA backend."
+          description="通过可下载的 CUDA 后端实现 NVIDIA GPU 加速。"
         >
           {/* Download progress */}
           {cudaDownloading && downloadProgress && (

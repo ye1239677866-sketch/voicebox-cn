@@ -10,12 +10,12 @@ type Endpoint = {
 
 const ENDPOINTS: Endpoint[] = [
 	{method: "POST", path: "/generate", label: "Generate speech"},
-	{method: "POST", path: "/generate/{id}/cancel", label: "Cancel a generation"},
-	{method: "GET", path: "/profiles", label: "List voice profiles"},
-	{method: "POST", path: "/profiles", label: "Create a new profile"},
-	{method: "GET", path: "/models/status", label: "Model catalog & state"},
-	{method: "GET", path: "/history", label: "Past generations"},
-	{method: "GET", path: "/health", label: "Server health"},
+	{method: "POST", path: "/generate/{id}/cancel", label: "取消生成"},
+	{method: "GET", path: "/profiles", label: "列出声音配置"},
+	{method: "POST", path: "/profiles", label: "创建新配置"},
+	{method: "GET", path: "/models/status", label: "模型目录与状态"},
+	{method: "GET", path: "/history", label: "历史生成"},
+	{method: "GET", path: "/health", label: "服务器状态"},
 ];
 
 const METHOD_STYLES: Record<Endpoint["method"], string> = {
@@ -69,12 +69,12 @@ export function ApiSection() {
 						</span>
 					</div>
 					<h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl mb-4">
-						Your local voice API
+						你的本地语音 API
 					</h2>
 					<p className="text-muted-foreground max-w-2xl mx-auto">
-						Every engine you download becomes a REST endpoint on your machine.
+						下载的每个引擎都成为你机器上的 REST 端点。
 						Build apps, games, and voice tools with full programmatic control —
-						no API keys, no rate limits, no per-character fees.
+						无需 API 密钥，无速率限制，无按字符收费。
 					</p>
 				</div>
 

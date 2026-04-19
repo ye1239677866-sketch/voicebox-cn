@@ -122,11 +122,11 @@ export function TutorialsSection() {
 						</span>
 					</div>
 					<h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl mb-4">
-						Learn by watching
+						观看学习
 					</h2>
 					<p className="text-muted-foreground max-w-2xl mx-auto">
 						Walkthroughs from the community covering setup, voice cloning, and
-						production workflows.
+						生产工作流程。
 					</p>
 				</div>
 

@@ -48,15 +48,15 @@ export function GenerationPage() {
   return (
     <div className="space-y-8 max-w-2xl">
       <SettingSection
-        title="Generation"
-        description="Controls for long text generation. These settings apply to all engines."
+        title="生成"
+        description="长文本生成控制。这些设置适用于所有引擎。"
       >
         <SettingRow
           title="Auto-chunking limit"
-          description="Long text is split into chunks at sentence boundaries. Lower values can improve quality for long outputs."
+          description="长文本在句子边界处分块。较低的值可以提高长输出的质量。"
           action={
             <span className="text-sm tabular-nums text-muted-foreground">
-              {maxChunkChars} chars
+              {maxChunkChars} 字符
             </span>
           }
         >
@@ -72,11 +72,11 @@ export function GenerationPage() {
         </SettingRow>
 
         <SettingRow
-          title="Chunk crossfade"
-          description="Blends audio between chunks to smooth transitions. Set to 0 for a hard cut."
+          title="分块交叉淡入淡出"
+          description="在分块之间混合音频以平滑过渡。设为 0 表示硬切。"
           action={
             <span className="text-sm tabular-nums text-muted-foreground">
-              {crossfadeMs === 0 ? 'Cut' : `${crossfadeMs}ms`}
+              {crossfadeMs === 0 ? '切断' : `${crossfadeMs}ms`}
             </span>
           }
         >
@@ -92,8 +92,8 @@ export function GenerationPage() {
         </SettingRow>
 
         <SettingRow
-          title="Normalize audio"
-          description="Adjusts output volume to a consistent level across generations."
+          title="音频标准化"
+          description="将输出音量调整到各次生成的一致水平。"
           htmlFor="normalizeAudio"
           action={
             <Toggle
@@ -105,8 +105,8 @@ export function GenerationPage() {
         />
 
         <SettingRow
-          title="Autoplay on generate"
-          description="Automatically play audio when a generation completes."
+          title="生成后自动播放"
+          description="生成完成后自动播放音频。"
           htmlFor="autoplayOnGenerate"
           action={
             <Toggle
@@ -118,8 +118,8 @@ export function GenerationPage() {
         />
 
         <SettingRow
-          title="Generations folder"
-          description={generationsPath ?? 'Where generated audio files are stored on disk.'}
+          title="生成文件夹"
+          description={generationsPath ?? '生成的音频文件存储在磁盘上的位置。'}
           action={
             <Button
               variant="outline"
