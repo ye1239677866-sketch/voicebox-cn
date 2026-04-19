@@ -56,9 +56,9 @@ export function LogsPage() {
     <div className="flex flex-col h-full min-h-0">
       <div className="flex items-center justify-between mb-3">
         <div>
-          <h3 className="text-sm font-medium">Server Logs</h3>
+          <h3 className="text-sm font-medium">服务器日志</h3>
           <p className="text-sm text-muted-foreground">
-            {entries.length} {entries.length === 1 ? 'line' : 'lines'}
+            {entries.length} 行
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -71,11 +71,11 @@ export function LogsPage() {
                 containerRef.current?.scrollTo({ top: containerRef.current.scrollHeight });
               }}
             >
-              Scroll to bottom
+              滚动到底部
             </Button>
           )}
           <Button variant="outline" size="sm" onClick={clear}>
-            Clear
+            清除
           </Button>
         </div>
       </div>
@@ -87,11 +87,10 @@ export function LogsPage() {
       >
         {entries.length === 0 ? (
           <div className="text-sm text-muted-foreground/50 font-mono space-y-1">
-            <p>No log output yet.</p>
+            <p>暂无日志输出。</p>
             {!import.meta.env?.PROD && (
               <p>
-                Server logs are only captured when the app manages the server process (production
-                builds).
+                服务器日志仅在应用管理服务器进程时捕获（生产构建）。
               </p>
             )}
           </div>

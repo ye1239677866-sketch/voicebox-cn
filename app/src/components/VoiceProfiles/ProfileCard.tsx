@@ -105,7 +105,7 @@ export function ProfileCard({ profile, disabled }: ProfileCardProps) {
         </CardHeader>
         <CardContent className="p-3 pt-0 flex flex-col flex-1">
           <p className="text-xs text-muted-foreground mb-1.5 line-clamp-2 leading-relaxed">
-            {profile.description || 'No description'}
+            {profile.description || '无描述'}
           </p>
           <div className="mb-2 flex items-center gap-1.5">
             <Badge variant="outline" className="text-xs h-5 px-1.5 text-muted-foreground">
@@ -130,7 +130,7 @@ export function ProfileCard({ profile, disabled }: ProfileCardProps) {
               icon={Download}
               onClick={handleExport}
               disabled={exportProfile.isPending}
-              aria-label="Export profile"
+              aria-label="导出配置文件"
             />
             <CircleButton
               icon={Edit}
@@ -138,13 +138,13 @@ export function ProfileCard({ profile, disabled }: ProfileCardProps) {
                 e.stopPropagation();
                 handleEdit();
               }}
-              aria-label="Edit profile"
+              aria-label="编辑配置文件"
             />
             <CircleButton
               icon={Trash2}
               onClick={handleDeleteClick}
               disabled={deleteProfile.isPending}
-              aria-label="Delete profile"
+              aria-label="删除配置文件"
             />
           </div>
         </CardContent>
