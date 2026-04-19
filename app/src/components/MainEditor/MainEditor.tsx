@@ -39,8 +39,8 @@ export function MainEditor() {
     if (file) {
       if (!file.name.endsWith('.voicebox.zip')) {
         toast({
-          title: 'Invalid file type',
-          description: 'Please select a valid .voicebox.zip file',
+          title: '文件类型无效',
+          description: '请选择有效的 .voicebox.zip 文件',
           variant: 'destructive',
         });
         return;
@@ -60,13 +60,13 @@ export function MainEditor() {
             fileInputRef.current.value = '';
           }
           toast({
-            title: 'Profile imported',
-            description: 'Voice profile imported successfully',
+            title: '配置已导入',
+            description: '声音配置导入成功',
           });
         },
         onError: (error) => {
           toast({
-            title: 'Failed to import profile',
+            title: '导入配置失败',
             description: error.message,
             variant: 'destructive',
           });
@@ -90,7 +90,7 @@ export function MainEditor() {
             <div className="flex gap-2">
               <Button variant="outline" onClick={handleImportClick}>
                 <Upload className="mr-2 h-4 w-4" />
-                Import Voice
+                导入声音
               </Button>
               <input
                 ref={fileInputRef}
@@ -101,7 +101,7 @@ export function MainEditor() {
               />
               <Button onClick={() => setDialogOpen(true)}>
                 <Sparkles className="mr-2 h-4 w-4" />
-                Create Voice
+                创建声音
               </Button>
             </div>
           </div>
@@ -135,10 +135,9 @@ export function MainEditor() {
       <Dialog open={importDialogOpen} onOpenChange={setImportDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Import Profile</DialogTitle>
+            <DialogTitle>导入配置</DialogTitle>
             <DialogDescription>
-              Import the profile from "{selectedFile?.name}". This will create a new profile with
-              all samples.
+              从 "{selectedFile?.name}" 导入配置。这将创建一个包含所有样本的新配置。
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -152,13 +151,13 @@ export function MainEditor() {
                 }
               }}
             >
-              Cancel
+              取消
             </Button>
             <Button
               onClick={handleImportConfirm}
               disabled={importProfile.isPending || !selectedFile}
             >
-              {importProfile.isPending ? 'Importing...' : 'Import'}
+              {importProfile.isPending ? '导入中...' : '导入'}
             </Button>
           </DialogFooter>
         </DialogContent>

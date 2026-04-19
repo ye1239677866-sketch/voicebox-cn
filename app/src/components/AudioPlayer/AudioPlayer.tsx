@@ -574,7 +574,7 @@ export function AudioPlayer() {
             onClick={toggleLoop}
             className={isLooping ? 'bg-accent text-accent-foreground' : ''}
             title="Toggle loop"
-            aria-label={isLooping ? 'Stop looping' : 'Loop'}
+            aria-label={isLooping ? '停止循环' : '循环'}
           >
             <Repeat className="h-4 w-4" />
           </Button>
@@ -595,7 +595,7 @@ export function AudioPlayer() {
               {volume > 0 ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
             </Button>
             <span id={volumeLabelId} className="sr-only">
-              Volume level, {Math.round(volume * 100)}%
+              音量级别, {Math.round(volume * 100)}%
             </span>
             <Slider
               value={[volume * 100]}
@@ -614,8 +614,8 @@ export function AudioPlayer() {
             size="icon"
             onClick={handleClose}
             className="shrink-0"
-            title="Close player"
-            aria-label="Close player"
+            title="关闭播放器"
+            aria-label="关闭播放器"
           >
             <X className="h-5 w-5" />
           </Button>
