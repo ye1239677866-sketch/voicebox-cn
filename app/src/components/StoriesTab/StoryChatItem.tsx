@@ -125,14 +125,14 @@ export function StoryChatItem({
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={handlePlay}>
               <Play className="mr-2 h-4 w-4" />
-              Play from here
+              从此处播放
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={onRemove}
               className="text-destructive focus:text-destructive"
             >
               <Trash2 className="mr-2 h-4 w-4" />
-              Remove from Story
+              从故事中移除
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

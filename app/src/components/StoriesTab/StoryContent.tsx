@@ -236,8 +236,8 @@ export function StoryContent() {
     return (
       <div className="flex items-center justify-center h-full text-muted-foreground">
         <div className="text-center">
-          <p className="text-lg font-medium mb-2">Select a story</p>
-          <p className="text-sm">Choose a story from the list to view its content</p>
+          <p className="text-lg font-medium mb-2">选择故事</p>
+          <p className="text-sm">从列表中选择一个故事查看内容</p>
         </div>
       </div>
     );
@@ -246,7 +246,7 @@ export function StoryContent() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <div className="text-muted-foreground">Loading story...</div>
+        <div className="text-muted-foreground">加载故事中...</div>
       </div>
     );
   }
@@ -255,8 +255,8 @@ export function StoryContent() {
     return (
       <div className="flex items-center justify-center h-full text-muted-foreground">
         <div className="text-center">
-          <p className="text-lg font-medium mb-2">Story not found</p>
-          <p className="text-sm">The selected story could not be loaded</p>
+          <p className="text-lg font-medium mb-2">未找到故事</p>
+          <p className="text-sm">无法加载选中的故事</p>
         </div>
       </div>
     );
@@ -291,7 +291,7 @@ export function StoryContent() {
                     </div>
                   </div>
                   <span className="text-xs text-muted-foreground whitespace-nowrap">
-                    Generating {pendingCount} {pendingCount === 1 ? 'audio' : 'audios'}
+                    正在生成 {pendingCount} 个音频
                   </span>
                 </Link>
               </motion.div>
@@ -301,13 +301,13 @@ export function StoryContent() {
             <PopoverTrigger asChild>
               <Button variant="outline" size="sm">
                 <Plus className="mr-2 h-4 w-4" />
-                Add
+                添加
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-80 p-0" align="end">
               <div className="p-2 border-b">
                 <Input
-                  placeholder="Search by name or transcript..."
+                  placeholder="按名称或文本搜索..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   autoFocus
@@ -316,7 +316,7 @@ export function StoryContent() {
               <div className="max-h-60 overflow-y-auto">
                 {availableGenerations.length === 0 ? (
                   <div className="p-4 text-center text-sm text-muted-foreground">
-                    {searchQuery ? 'No matching generations found' : 'No available generations'}
+                    {searchQuery ? '未找到匹配的生成' : '暂无可用生成'}
                   </div>
                 ) : (
                   availableGenerations.map((gen) => (
@@ -344,7 +344,7 @@ export function StoryContent() {
               disabled={exportAudio.isPending}
             >
               <Download className="mr-2 h-4 w-4" />
-              Export Audio
+              导出音频
             </Button>
           )}
         </div>
@@ -358,8 +358,8 @@ export function StoryContent() {
       >
         {sortedItems.length === 0 ? (
           <div className="text-center py-12 px-5 border-2 border-dashed border-muted rounded-md text-muted-foreground">
-            <p className="text-sm">No items in this story</p>
-            <p className="text-xs mt-2">Generate speech using the box below to add items</p>
+            <p className="text-sm">此故事暂无项目</p>
+            <p className="text-xs mt-2">使用下方输入框生成语音添加项目</p>
           </div>
         ) : (
           <DndContext

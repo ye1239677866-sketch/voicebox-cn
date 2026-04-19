@@ -237,7 +237,7 @@ export function EffectsDetail() {
       <div className="flex-1 flex items-center justify-center text-muted-foreground">
         <div className="text-center space-y-2">
           <Wand2 className="h-10 w-10 mx-auto opacity-30" />
-          <p className="text-sm">Select a preset or create a new one</p>
+          <p className="text-sm">选择预设或创建新预设</p>
         </div>
       </div>
     );
@@ -261,7 +261,7 @@ export function EffectsDetail() {
                 disabled={deleting}
               >
                 <Trash2 className="h-3.5 w-3.5" />
-                {deleting ? 'Deleting...' : 'Delete'}
+                {deleting ? '删除中...' : '删除'}
               </Button>
               <Button
                 size="sm"
@@ -294,7 +294,7 @@ export function EffectsDetail() {
               disabled={saving}
             >
               <Save className="h-3.5 w-3.5" />
-              {saving ? 'Saving...' : 'Save as Custom'}
+              {saving ? '保存中...' : '另存为自定义'}
             </Button>
           )}
         </div>

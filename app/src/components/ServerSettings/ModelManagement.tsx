@@ -411,7 +411,7 @@ export function ModelManagement() {
   // Build sections
   const sections: { label: string; models: ModelStatus[] }[] = [
     { label: 'Voice Generation', models: voiceModels },
-    { label: 'Transcription', models: whisperModels },
+    { label: '转录', models: whisperModels },
   ];
 
   // Get detail modal state for selected model
@@ -444,7 +444,7 @@ export function ModelManagement() {
         <div className="shrink-0 pb-4 border-b mb-4">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <span className="text-xs text-muted-foreground">Storage location</span>
+              <span className="text-xs text-muted-foreground">存储位置</span>
               <p
                 className="text-xs font-mono text-muted-foreground/70 truncate"
                 title={cacheDir.path}

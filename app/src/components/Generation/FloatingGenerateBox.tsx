@@ -334,9 +334,9 @@ export function FloatingGenerateBox({
                     size="icon"
                     aria-label={
                       isPending
-                        ? 'Generating...'
+                        ? '生成中...'
                         : !selectedProfileId
-                          ? 'Select a voice profile first'
+                          ? '请先选择声音配置'
                           : 'Generate speech'
                     }
                   >
@@ -348,9 +348,9 @@ export function FloatingGenerateBox({
                   </Button>
                   <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-2 whitespace-nowrap rounded-md bg-popover px-3 py-1.5 text-xs text-popover-foreground border border-border opacity-0 transition-opacity group-hover:opacity-100 z-[9999]">
                     {isPending
-                      ? 'Generating...'
+                      ? '生成中...'
                       : !selectedProfileId
-                        ? 'Select a voice profile first'
+                        ? '请先选择声音配置'
                         : 'Generate speech'}
                   </span>
                 </div>
@@ -414,7 +414,7 @@ export function FloatingGenerateBox({
                         <FormControl>
                           <Textarea
                             {...field}
-                            placeholder="Delivery instructions — e.g. Speak slowly with warmth, Authoritative and clear..."
+                            placeholder="语气指令——例如：缓慢温暖地说话，权威清晰..."
                             className="resize-none bg-transparent border border-accent/20 focus-visible:ring-1 focus-visible:ring-accent/40 rounded-2xl text-sm placeholder:text-muted-foreground/60 w-full px-3 py-2"
                             style={{ minHeight: '60px', maxHeight: '160px' }}
                             maxLength={500}
@@ -507,7 +507,7 @@ export function FloatingGenerateBox({
                         {selectedProfile?.effects_chain &&
                           selectedProfile.effects_chain.length > 0 && (
                             <SelectItem value="_profile" className="text-xs">
-                              Profile default
+                              配置默认
                             </SelectItem>
                           )}
                         {effectPresets?.map((preset) => (

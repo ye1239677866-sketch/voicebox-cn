@@ -45,7 +45,7 @@ export function ProfileList() {
   if (error) {
     return (
       <div className="flex items-center justify-center p-8">
-        <div className="text-destructive">Error loading profiles: {error.message}</div>
+        <div className="text-destructive">加载配置出错: {error.message}</div>
       </div>
     );
   }
@@ -74,11 +74,11 @@ export function ProfileList() {
             <CardContent className="flex flex-col items-center justify-center py-12">
               <Mic className="h-12 w-12 text-muted-foreground mb-4" />
               <p className="text-muted-foreground mb-4">
-                No voice profiles yet. Create your first profile to get started.
+                暂无声音配置。创建你的第一个配置开始使用。
               </p>
               <Button onClick={() => setDialogOpen(true)}>
                 <Sparkles className="mr-2 h-4 w-4" />
-                Create Voice
+                创建声音
               </Button>
             </CardContent>
           </Card>
@@ -99,7 +99,7 @@ export function ProfileList() {
             {hasUnsupported && (
               <div className="col-span-full flex items-center gap-2 text-xs text-muted-foreground py-2">
                 <Info className="h-3.5 w-3.5 shrink-0" />
-                <span>Only supported voice profiles can be selected for the current model.</span>
+                <span>当前模型仅支持兼容的声音配置。</span>
               </div>
             )}
           </div>

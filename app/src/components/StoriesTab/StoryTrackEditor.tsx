@@ -188,7 +188,7 @@ export function StoryTrackEditor({ storyId, items }: StoryTrackEditorProps) {
         {
           onError: (error) => {
             toast({
-              title: 'Failed to set version',
+              title: '设置版本失败',
               description: error instanceof Error ? error.message : String(error),
               variant: 'destructive',
             });
@@ -484,7 +484,7 @@ export function StoryTrackEditor({ storyId, items }: StoryTrackEditorProps) {
         {
           onError: (error) => {
             toast({
-              title: 'Failed to trim clip',
+              title: '修剪片段失败',
               description: error instanceof Error ? error.message : String(error),
               variant: 'destructive',
             });
@@ -581,7 +581,7 @@ export function StoryTrackEditor({ storyId, items }: StoryTrackEditorProps) {
         },
         onError: (error) => {
           toast({
-            title: 'Failed to delete clip',
+            title: '删除片段失败',
             description: error instanceof Error ? error.message : String(error),
             variant: 'destructive',
           });
@@ -709,7 +709,7 @@ export function StoryTrackEditor({ storyId, items }: StoryTrackEditorProps) {
         {
           onError: (error) => {
             toast({
-              title: 'Failed to move item',
+              title: '移动项目失败',
               description: error instanceof Error ? error.message : String(error),
               variant: 'destructive',
             });

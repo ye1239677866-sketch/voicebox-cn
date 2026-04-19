@@ -777,7 +777,7 @@ export function ProfileForm() {
             </DialogDescription>
             {isCreating && profileFormDraft && (
               <div className="flex items-center gap-2 pt-2">
-                <span className="text-xs text-muted-foreground">Draft restored</span>
+                <span className="text-xs text-muted-foreground">草稿已恢复</span>
                 <Button
                   type="button"
                   variant="ghost"
@@ -834,7 +834,7 @@ export function ProfileForm() {
                             }`}
                           >
                             <Music className="h-3.5 w-3.5" />
-                            Built-in voice
+                            内置声音
                           </button>
                         </div>
                       </div>
@@ -842,7 +842,7 @@ export function ProfileForm() {
                       {voiceSource === 'builtin' ? (
                         <div className="space-y-4">
                           <FormDescription>
-                            Choose a pre-built voice. These don't require an audio sample.
+                            选择预构建的声音。无需音频样本。
                           </FormDescription>
 
                           {/* Engine selector */}

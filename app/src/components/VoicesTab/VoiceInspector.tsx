@@ -104,15 +104,15 @@ export function VoiceInspector({ profileId }: VoiceInspectorProps) {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
       toast({
-        title: 'Invalid file type',
-        description: 'Please select PNG, JPG, or WebP',
+        title: '文件类型无效',
+        description: '请选择 PNG、JPG 或 WebP',
         variant: 'destructive',
       });
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
       toast({
-        title: 'File too large',
+        title: '文件过大',
         description: 'Image must be less than 5MB',
         variant: 'destructive',
       });
@@ -124,7 +124,7 @@ export function VoiceInspector({ profileId }: VoiceInspectorProps) {
       {
         onSuccess: () => {
           setAvatarPreview(URL.createObjectURL(file));
-          toast({ title: 'Avatar updated' });
+          toast({ title: '头像已更新' });
         },
         onError: (err) => {
           toast({
@@ -141,10 +141,10 @@ export function VoiceInspector({ profileId }: VoiceInspectorProps) {
     if (profile?.avatar_path) {
       try {
         await deleteAvatar.mutateAsync(profileId);
-        toast({ title: 'Avatar removed' });
+        toast({ title: '头像已移除' });
       } catch (err) {
         toast({
-          title: 'Failed to remove avatar',
+          title: '移除头像失败',
           description: err instanceof Error ? err.message : 'Unknown error',
           variant: 'destructive',
         });
@@ -182,11 +182,11 @@ export function VoiceInspector({ profileId }: VoiceInspectorProps) {
         }
       }
 
-      toast({ title: 'Voice updated', description: `"${data.name}" saved.` });
+      toast({ title: '声音已更新', description: `"${data.name}" saved.` });
     } catch (error) {
       toast({
         title: 'Error',
-        description: error instanceof Error ? error.message : 'Failed to save profile',
+        description: error instanceof Error ? error.message : '保存配置失败',
         variant: 'destructive',
       });
     }
@@ -270,9 +270,9 @@ export function VoiceInspector({ profileId }: VoiceInspectorProps) {
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Description</FormLabel>
+                    <FormLabel>描述</FormLabel>
                     <FormControl>
-                      <Textarea placeholder="Describe this voice..." rows={2} {...field} />
+                      <Textarea placeholder="描述此声音..." rows={2} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -284,7 +284,7 @@ export function VoiceInspector({ profileId }: VoiceInspectorProps) {
                 name="language"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Language</FormLabel>
+                    <FormLabel>语言</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
@@ -306,7 +306,7 @@ export function VoiceInspector({ profileId }: VoiceInspectorProps) {
 
               {/* Effects */}
               <div className="space-y-2">
-                <FormLabel>Default Effects</FormLabel>
+                <FormLabel>默认效果</FormLabel>
                 <p className="text-xs text-muted-foreground">
                   Applied automatically to new generations with this voice.
                 </p>
@@ -323,7 +323,7 @@ export function VoiceInspector({ profileId }: VoiceInspectorProps) {
               {/* Save */}
               {isDirty && (
                 <Button type="submit" className="w-full" disabled={updateProfile.isPending}>
-                  {updateProfile.isPending ? 'Saving...' : 'Save Changes'}
+                  {updateProfile.isPending ? '保存中...' : '保存更改'}
                 </Button>
               )}
             </div>

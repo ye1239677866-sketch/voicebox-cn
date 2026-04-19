@@ -177,7 +177,7 @@ export function EffectsChainEditor({
             }}
           >
             <SelectTrigger className="h-8 flex-1 text-xs focus:ring-0 focus:ring-offset-0">
-              <SelectValue placeholder="Load preset..." />
+              <SelectValue placeholder="加载预设..." />
             </SelectTrigger>
             <SelectContent>
               {presets?.map((p) => (
@@ -229,7 +229,7 @@ export function EffectsChainEditor({
         <Select onValueChange={addEffect}>
           <SelectTrigger className="h-8 border-dashed text-xs text-muted-foreground focus:ring-0 focus:ring-offset-0">
             <Plus className="mr-1 h-3.5 w-3.5" />
-            <SelectValue placeholder="Add effect..." />
+            <SelectValue placeholder="添加效果..." />
           </SelectTrigger>
           <SelectContent>
             {availableEffects.effects.map((e) => (
@@ -328,7 +328,7 @@ function SortableEffectItem({
             effect.enabled ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
           )}
           onClick={onToggleEnabled}
-          title={effect.enabled ? 'Disable' : 'Enable'}
+          title={effect.enabled ? '禁用' : '启用'}
         >
           <Power className="h-3.5 w-3.5" />
         </button>

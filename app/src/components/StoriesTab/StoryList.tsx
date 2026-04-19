@@ -225,7 +225,7 @@ export function StoryList() {
                   'px-5 py-3 rounded-lg transition-colors group flex items-center cursor-pointer',
                   selectedStoryId === story.id ? 'bg-muted' : 'hover:bg-muted/50',
                 )}
-                aria-label={`Story ${story.name}, ${story.item_count} ${story.item_count === 1 ? 'item' : 'items'}, ${formatDate(story.updated_at)}`}
+                aria-label={`Story ${story.name}, ${story.item_count} ${story.item_count === 1 ? '项' : '项'}, ${formatDate(story.updated_at)}`}
                 aria-pressed={selectedStoryId === story.id}
                 onClick={() => setSelectedStoryId(story.id)}
                 onKeyDown={(e) => {
@@ -241,7 +241,7 @@ export function StoryList() {
                     <h3 className="text-sm font-medium truncate">{story.name}</h3>
                     <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
                       <span>
-                        {story.item_count} {story.item_count === 1 ? 'item' : 'items'}
+                        {story.item_count} {story.item_count === 1 ? '项' : '项'}
                       </span>
                       <span>·</span>
                       <span>{formatDate(story.updated_at)}</span>
