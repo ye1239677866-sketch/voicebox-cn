@@ -53,35 +53,35 @@ async function fetchHuggingFaceModelInfo(repoId: string): Promise<HuggingFaceMod
 
 const MODEL_DESCRIPTIONS: Record<string, string> = {
   'qwen-tts-1.7B':
-    'High-quality multilingual TTS by Alibaba. Supports 10 languages with natural prosody and voice cloning from short reference audio.',
+    '阿里巴巴高质量多语言 TTS。支持 10 种语言，自然韵律，短参考音频即可克隆声音。',
   'qwen-tts-0.6B':
-    'Lightweight version of Qwen TTS. Same language support with faster inference, ideal for lower-end hardware.',
+    'Qwen TTS 轻量版。相同语言支持，推理更快，适合低端硬件。',
   luxtts:
-    'Lightweight ZipVoice-based TTS designed for high quality voice cloning and 48kHz speech generation at speeds exceeding 150x realtime.',
+    '基于 ZipVoice 的轻量级 TTS，专为高质量声音克隆和 48kHz 语音生成设计，速度超过实时 150 倍。',
   'chatterbox-tts':
-    'Production-grade open source TTS by Resemble AI. Supports 23 languages with voice cloning and emotion exaggeration control.',
+    'Resemble AI 的生产级开源 TTS。支持 23 种语言，声音克隆和情感夸张控制。',
   'chatterbox-turbo':
-    'Streamlined 350M parameter TTS by Resemble AI. High-quality English speech with less compute and VRAM than larger models.',
+    'Resemble AI 精简版 350M 参数 TTS。高质量英语语音，比大模型更少计算量和显存。',
   'tada-1b':
-    'HumeAI TADA 1B — English speech-language model built on Llama 3.2 1B. Generates 700s+ of coherent audio with synchronized text-acoustic alignment.',
+    'HumeAI TADA 1B — 基于 Llama 3.2 1B 的英语语音语言模型。生成 700 秒以上连贯音频，文本-声学双重对齐。',
   'tada-3b-ml':
-    'HumeAI TADA 3B Multilingual — built on Llama 3.2 3B. Supports 10 languages with high-fidelity voice cloning via text-acoustic dual alignment.',
+    'HumeAI TADA 3B 多语言版 — 基于 Llama 3.2 3B。支持 10 种语言，通过文本-声学双重对齐实现高保真声音克隆。',
   kokoro:
-    'Kokoro 82M by hexgrad. Tiny 82M-parameter TTS that runs at CPU realtime. Supports 8 languages with pre-built voice styles. Apache 2.0 licensed.',
+    'hexgrad 的 Kokoro 82M。仅 82M 参数的微型 TTS，CPU 实时运行。支持 8 种语言和预置声音风格。Apache 2.0 许可。',
   'qwen-custom-voice-1.7B':
-    'Qwen3-TTS CustomVoice 1.7B by Alibaba. 9 premium preset voices with instruct-based style control for tone, emotion, and prosody. Supports 10 languages.',
+    '阿里巴巴 Qwen3-TTS CustomVoice 1.7B。9 种高级预设声音，支持基于指令的风格控制（语调、情感、韵律）。支持 10 种语言。',
   'qwen-custom-voice-0.6B':
-    'Qwen3-TTS CustomVoice 0.6B by Alibaba. Lightweight version with the same 9 preset voices and instruct control. Faster inference for lower-end hardware.',
+    '阿里巴巴 Qwen3-TTS CustomVoice 0.6B。轻量版，相同 9 种预设声音和指令控制。低端硬件推理更快。',
   'whisper-base':
-    'Smallest Whisper model (74M parameters). Fast transcription with moderate accuracy.',
+    '最小的 Whisper 模型（74M 参数）。快速转录，中等准确度。',
   'whisper-small':
-    'Whisper Small (244M parameters). Good balance of speed and accuracy for transcription.',
+    'Whisper Small（244M 参数）。速度和准确度的良好平衡。',
   'whisper-medium':
-    'Whisper Medium (769M parameters). Higher accuracy transcription at moderate speed.',
+    'Whisper Medium（769M 参数）。更高准确度，中等速度。',
   'whisper-large':
-    'Whisper Large (1.5B parameters). Best accuracy for speech-to-text across multiple languages.',
+    'Whisper Large（1.5B 参数）。多语言语音转文字最佳准确度。',
   'whisper-turbo':
-    'Whisper Large v3 Turbo. Pruned for significantly faster inference while maintaining near-large accuracy.',
+    'Whisper Large v3 Turbo。剪枝优化，显著更快推理，保持接近 Large 的准确度。',
 };
 
 function formatDownloads(n: number): string {

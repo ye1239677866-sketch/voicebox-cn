@@ -72,7 +72,7 @@ const DEFAULT_ENGINE_OPTIONS = [
 ] as const;
 
 const baseProfileSchema = z.object({
-  name: z.string().min(1, 'Name is required').max(100),
+  name: z.string().min(1, '名称不能为空').max(100),
   description: z.string().max(500).optional(),
   language: z.enum(LANGUAGE_CODES as [LanguageCode, ...LanguageCode[]]),
   sampleFile: z.instanceof(File).optional(),
@@ -89,7 +89,7 @@ const profileSchema = baseProfileSchema.refine(
     return true;
   },
   {
-    message: 'Reference text is required when adding a sample',
+    message: '添加样本时需要提供参考文本',
     path: ['referenceText'],
   },
 );

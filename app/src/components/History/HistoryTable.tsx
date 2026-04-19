@@ -134,14 +134,14 @@ export function HistoryTable() {
     onSuccess: async (data) => {
       await queryClient.invalidateQueries({ queryKey: ['history'] });
       toast({
-        title: 'Cancelling generation',
+        title: '正在取消生成',
         description: data.message,
       });
     },
     onError: (error) => {
       toast({
-        title: 'Cancel failed',
-        description: error instanceof Error ? error.message : 'Could not cancel generation',
+        title: '取消失败',
+        description: error instanceof Error ? error.message : '无法取消生成',
         variant: 'destructive',
       });
     },
@@ -248,7 +248,7 @@ export function HistoryTable() {
       {
         onError: (error) => {
           toast({
-            title: 'Failed to download audio',
+            title: '下载音频失败',
             description: error.message,
             variant: 'destructive',
           });
@@ -263,7 +263,7 @@ export function HistoryTable() {
       {
         onError: (error) => {
           toast({
-            title: 'Failed to export generation',
+            title: '导出生成失败',
             description: error.message,
             variant: 'destructive',
           });
@@ -292,8 +292,8 @@ export function HistoryTable() {
       queryClient.invalidateQueries({ queryKey: ['history'] });
     } catch (error) {
       toast({
-        title: 'Retry failed',
-        description: error instanceof Error ? error.message : 'Could not retry generation',
+        title: '重试失败',
+        description: error instanceof Error ? error.message : '无法重试生成',
         variant: 'destructive',
       });
     }
@@ -306,8 +306,8 @@ export function HistoryTable() {
       queryClient.invalidateQueries({ queryKey: ['history'] });
     } catch (error) {
       toast({
-        title: 'Regenerate failed',
-        description: error instanceof Error ? error.message : 'Could not regenerate',
+        title: '重新生成失败',
+        description: error instanceof Error ? error.message : '无法重新生成',
         variant: 'destructive',
       });
     }
@@ -319,8 +319,8 @@ export function HistoryTable() {
       queryClient.invalidateQueries({ queryKey: ['history'] });
     } catch (error) {
       toast({
-        title: 'Failed to update favorite',
-        description: error instanceof Error ? error.message : 'Unknown error',
+        title: '更新收藏失败',
+        description: error instanceof Error ? error.message : '未知错误',
         variant: 'destructive',
       });
     }
@@ -364,11 +364,11 @@ export function HistoryTable() {
       }
 
       setEffectsDialogOpen(false);
-      toast({ title: 'Effects applied', description: 'A new version has been created.' });
+      toast({ title: '效果已应用', description: '已创建新版本。' });
     } catch (error) {
       toast({
-        title: 'Failed to apply effects',
-        description: error instanceof Error ? error.message : 'Unknown error',
+        title: '应用效果失败',
+        description: error instanceof Error ? error.message : '未知错误',
         variant: 'destructive',
       });
     } finally {
@@ -382,8 +382,8 @@ export function HistoryTable() {
       queryClient.invalidateQueries({ queryKey: ['history'] });
     } catch (error) {
       toast({
-        title: 'Failed to switch version',
-        description: error instanceof Error ? error.message : 'Unknown error',
+        title: '切换版本失败',
+        description: error instanceof Error ? error.message : '未知错误',
         variant: 'destructive',
       });
     }
@@ -409,13 +409,13 @@ export function HistoryTable() {
             fileInputRef.current.value = '';
           }
           toast({
-            title: 'Generation imported',
-            description: data.message || 'Generation imported successfully',
+            title: '生成已导入',
+            description: data.message || '生成导入成功',
           });
         },
         onError: (error) => {
           toast({
-            title: 'Failed to import generation',
+            title: '导入生成失败',
             description: error.message,
             variant: 'destructive',
           });
@@ -460,14 +460,14 @@ export function HistoryTable() {
     <div className="flex flex-col h-full min-h-0 relative">
       {history.length === 0 ? (
         <div className="text-center py-12 px-5 border-2 border-dashed mb-5 border-muted rounded-md text-muted-foreground flex-1 flex items-center justify-center">
-          No voice generations, yet...
+          暂无语音生成记录...
         </div>
       ) : (
         <>
           {failedCount > 0 && (
             <div className="flex items-center justify-between px-1 pb-2">
               <span className="text-xs text-muted-foreground">
-                {failedCount} failed {failedCount === 1 ? 'generation' : 'generations'}
+                {failedCount} 个失败的生成
               </span>
               <Button
                 variant="ghost"
@@ -477,7 +477,7 @@ export function HistoryTable() {
                 disabled={clearFailed.isPending}
               >
                 <Trash2 className="h-3 w-3 mr-1.5" />
-                {clearFailed.isPending ? 'Clearing...' : 'Clear failed'}
+                {clearFailed.isPending ? '清除中...' : '清除失败'}
               </Button>
             </div>
           )}
@@ -563,7 +563,7 @@ export function HistoryTable() {
                           {formatEngineName(gen.engine, gen.model_size)}
                         </span>
                         {isFailed ? (
-                          <span className="text-xs text-destructive">Failed</span>
+                          <span className="text-xs text-destructive">失败</span>
                         ) : !isGenerating ? (
                           <span className="text-xs text-muted-foreground">
                             {formatDuration(gen.duration ?? 0)}
@@ -573,7 +573,7 @@ export function HistoryTable() {
                       <div className="text-xs text-muted-foreground">
                         {isInProgress ? (
                           <span className="text-accent">
-                            {gen.status === 'loading_model' ? 'Loading model...' : 'Generating...'}
+                            {gen.status === 'loading_model' ? '加载模型中...' : '生成中...'}
                           </span>
                         ) : (
                           formatDate(gen.created_at)
@@ -604,7 +604,7 @@ export function HistoryTable() {
                           'h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground',
                           gen.is_favorited && 'text-accent hover:text-accent',
                         )}
-                        aria-label={gen.is_favorited ? 'Unfavorite' : 'Favorite'}
+                        aria-label={gen.is_favorited ? '取消收藏' : '收藏'}
                         onClick={() => handleToggleFavorite(gen.id)}
                       >
                         <Star
@@ -620,7 +620,7 @@ export function HistoryTable() {
                             'h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground',
                             isVersionsExpanded && 'text-accent hover:text-accent',
                           )}
-                          aria-label="Toggle versions"
+                          aria-label="切换版本"
                           onClick={() => setExpandedVersionsId(isVersionsExpanded ? null : gen.id)}
                         >
                           <AudioLines className="h-2 w-2" />
@@ -633,7 +633,7 @@ export function HistoryTable() {
                             variant="ghost"
                             size="icon"
                             className="h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground"
-                            aria-label="Retry generation"
+                            aria-label="重试生成"
                             onClick={() => handleRetry(gen.id)}
                           >
                             <RotateCcw className="h-2 w-2" />
@@ -642,7 +642,7 @@ export function HistoryTable() {
                             variant="ghost"
                             size="icon"
                             className="h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground"
-                            aria-label="Delete generation"
+                            aria-label="删除生成"
                             disabled={deleteGeneration.isPending}
                             onClick={() => handleDeleteClick(gen.id, gen.profile_name)}
                           >
@@ -654,7 +654,7 @@ export function HistoryTable() {
                           variant="ghost"
                           size="icon"
                           className="h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground"
-                          aria-label="Cancel generation"
+                          aria-label="取消生成"
                           disabled={isCancelling}
                           onClick={() => cancelGeneration.mutate(gen.id)}
                         >
@@ -671,7 +671,7 @@ export function HistoryTable() {
                               variant="ghost"
                               size="icon"
                               className="h-6 w-6 text-muted-foreground/50 hover:bg-muted-foreground/20 hover:text-muted-foreground"
-                              aria-label="Actions"
+                              aria-label="操作"
                               disabled={isGenerating}
                             >
                               <MoreHorizontal className="h-2 w-2" />
@@ -680,29 +680,29 @@ export function HistoryTable() {
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem onClick={() => handlePlay(gen.id, gen.text, gen.profile_id)}>
                               <Play className="mr-2 h-4 w-4" />
-                              Play
+                              播放
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => handleDownloadAudio(gen.id, gen.text)}
                               disabled={exportGenerationAudio.isPending}
                             >
                               <Download className="mr-2 h-4 w-4" />
-                              Export Audio
+                              导出音频
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => handleExportPackage(gen.id, gen.text)}
                               disabled={exportGeneration.isPending}
                             >
                               <FileArchive className="mr-2 h-4 w-4" />
-                              Export Package
+                              导出包
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => handleApplyEffects(gen.id)}>
                               <Wand2 className="mr-2 h-4 w-4" />
-                              Apply Effects
+                              应用效果
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => handleRegenerate(gen.id)}>
                               <RotateCcw className="mr-2 h-4 w-4" />
-                              Regenerate
+                              重新生成
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => handleDeleteClick(gen.id, gen.profile_name)}
@@ -710,7 +710,7 @@ export function HistoryTable() {
                               // className="text-destructive focus:text-destructive"
                             >
                               <Trash2 className="mr-2 h-4 w-4" />
-                              Delete
+                              删除
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -767,7 +767,7 @@ export function HistoryTable() {
                                   <span className="flex-1" />
                                   {v.is_default && (
                                     <span className="text-[10px] bg-accent/15 text-accent px-1.5 py-0.5 rounded-full">
-                                      active
+                                      当前
                                     </span>
                                   )}
                                 </button>
@@ -792,7 +792,7 @@ export function HistoryTable() {
             {/* End of list indicator */}
             {!hasMore && history.length > 0 && (
               <div className="text-center py-4 text-xs text-muted-foreground">
-                You've reached the end
+                已到达末尾
               </div>
             )}
           </div>
@@ -802,10 +802,9 @@ export function HistoryTable() {
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete Generation</DialogTitle>
+            <DialogTitle>删除生成</DialogTitle>
             <DialogDescription>
-              Are you sure you want to delete this generation from "{generationToDelete?.name}"?
-              This action cannot be undone.
+              确定要删除来自 "{generationToDelete?.name}" 的生成吗？此操作无法撤销。
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -816,14 +815,14 @@ export function HistoryTable() {
                 setGenerationToDelete(null);
               }}
             >
-              Cancel
+              取消
             </Button>
             <Button
               variant="destructive"
               onClick={handleDeleteConfirm}
               disabled={deleteGeneration.isPending}
             >
-              {deleteGeneration.isPending ? 'Deleting...' : 'Delete'}
+              {deleteGeneration.isPending ? '删除中...' : '删除'}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -832,23 +831,21 @@ export function HistoryTable() {
       <Dialog open={clearFailedDialogOpen} onOpenChange={setClearFailedDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Clear failed generations</DialogTitle>
+            <DialogTitle>清除失败的生成</DialogTitle>
             <DialogDescription>
-              This will permanently delete {failedCount} failed{' '}
-              {failedCount === 1 ? 'generation' : 'generations'} from your history. This cannot be
-              undone.
+              这将永久删除 {failedCount} 个失败的生成记录。此操作无法撤销。
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setClearFailedDialogOpen(false)}>
-              Cancel
+              取消
             </Button>
             <Button
               variant="destructive"
               onClick={handleClearFailedConfirm}
               disabled={clearFailed.isPending}
             >
-              {clearFailed.isPending ? 'Clearing...' : 'Clear all'}
+              {clearFailed.isPending ? '清除中...' : '全部清除'}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -857,9 +854,9 @@ export function HistoryTable() {
       <Dialog open={importDialogOpen} onOpenChange={setImportDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Import Generation</DialogTitle>
+            <DialogTitle>导入生成</DialogTitle>
             <DialogDescription>
-              Import the generation from "{selectedFile?.name}". This will add it to your history.
+              从 "{selectedFile?.name}" 导入生成。这将添加到您的历史记录中。
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -873,13 +870,13 @@ export function HistoryTable() {
                 }
               }}
             >
-              Cancel
+              取消
             </Button>
             <Button
               onClick={handleImportConfirm}
               disabled={importGeneration.isPending || !selectedFile}
             >
-              {importGeneration.isPending ? 'Importing...' : 'Import'}
+              {importGeneration.isPending ? '导入中...' : '导入'}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -888,21 +885,20 @@ export function HistoryTable() {
       <Dialog open={effectsDialogOpen} onOpenChange={setEffectsDialogOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Apply Effects</DialogTitle>
+            <DialogTitle>应用效果</DialogTitle>
             <DialogDescription>
-              Configure post-processing effects to apply to this generation. A new version will be
-              created.
+              配置后处理效果应用到此生成。将创建新版本。
             </DialogDescription>
           </DialogHeader>
           {effectsTargetVersions.length > 1 && (
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-muted-foreground">Source</label>
+              <label className="text-xs font-medium text-muted-foreground">来源</label>
               <Select
                 value={effectsSourceVersionId ?? ''}
                 onValueChange={(val) => setEffectsSourceVersionId(val || null)}
               >
                 <SelectTrigger className="h-8 text-xs">
-                  <SelectValue placeholder="Select source version" />
+                  <SelectValue placeholder="选择来源版本" />
                 </SelectTrigger>
                 <SelectContent>
                   {effectsTargetVersions.map((v) => (
@@ -924,13 +920,13 @@ export function HistoryTable() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setEffectsDialogOpen(false)}>
-              Cancel
+              取消
             </Button>
             <Button
               onClick={handleApplyEffectsConfirm}
               disabled={applyingEffects || effectsChain.length === 0}
             >
-              {applyingEffects ? 'Applying...' : 'Apply'}
+              {applyingEffects ? '应用中...' : '应用'}
             </Button>
           </DialogFooter>
         </DialogContent>
