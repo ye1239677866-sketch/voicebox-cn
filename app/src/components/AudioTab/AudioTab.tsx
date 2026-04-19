@@ -140,7 +140,7 @@ export function AudioTab() {
   return (
     <div className="h-full flex flex-col">
       <div className="flex items-center justify-between mb-6 shrink-0">
-        <h2 className="text-2xl font-bold">Audio Channels</h2>
+        <h2 className="text-2xl font-bold">音频通道</h2>
         <Button onClick={() => setCreateDialogOpen(true)}>
           <Plus className="h-4 w-4 mr-2" />
           New Channel
@@ -195,7 +195,7 @@ export function AudioTab() {
                         <div className="space-y-2.5 ml-10">
                           <div>
                             <div className="text-xs font-medium text-muted-foreground mb-1">
-                              Output Devices
+                              输出设备
                             </div>
                             <div className="flex flex-wrap gap-1.5">
                               {channel.device_ids.length > 0
@@ -345,7 +345,7 @@ export function AudioTab() {
               <p className="text-muted-foreground text-center">
                 {platform.metadata.isTauri
                   ? 'No audio devices found'
-                  : 'Audio device selection requires Tauri'}
+                  : '音频设备选择需要 Tauri'}
               </p>
             </div>
           )}
@@ -445,14 +445,14 @@ function CreateChannelDialog({ open, onOpenChange, devices, onCreate }: CreateCh
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create Audio Channel</DialogTitle>
+          <DialogTitle>创建音频通道</DialogTitle>
           <DialogDescription>
             Create a new audio channel (bus) to route voices to specific output devices.
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <div>
-            <Label htmlFor="channel-name">Channel Name</Label>
+            <Label htmlFor="channel-name">通道名称</Label>
             <Input
               id="channel-name"
               value={name}
@@ -461,7 +461,7 @@ function CreateChannelDialog({ open, onOpenChange, devices, onCreate }: CreateCh
             />
           </div>
           <div>
-            <Label>Output Devices</Label>
+            <Label>输出设备</Label>
             <Select
               value={selectedDevices[0] || ''}
               onValueChange={(value) => {
@@ -471,12 +471,12 @@ function CreateChannelDialog({ open, onOpenChange, devices, onCreate }: CreateCh
               }}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Select device" />
+                <SelectValue placeholder="选择设备" />
               </SelectTrigger>
               <SelectContent>
                 {devices.map((device) => (
                   <SelectItem key={device.id} value={device.id}>
-                    {device.name} {device.is_default && '(default)'}
+                    {device.name} {device.is_default && '(默认)'}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -560,16 +560,16 @@ function EditChannelDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>Edit Channel</DialogTitle>
+          <DialogTitle>编辑通道</DialogTitle>
           <DialogDescription>Update channel settings and voice assignments.</DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
           <div>
-            <Label htmlFor="edit-channel-name">Channel Name</Label>
+            <Label htmlFor="edit-channel-name">通道名称</Label>
             <Input id="edit-channel-name" value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div>
-            <Label>Output Devices</Label>
+            <Label>输出设备</Label>
             <Select
               value=""
               onValueChange={(value) => {
@@ -579,12 +579,12 @@ function EditChannelDialog({
               }}
             >
               <SelectTrigger>
-                <SelectValue placeholder="Add device" />
+                <SelectValue placeholder="添加设备" />
               </SelectTrigger>
               <SelectContent>
                 {devices.map((device) => (
                   <SelectItem key={device.id} value={device.id}>
-                    {device.name} {device.is_default && '(default)'}
+                    {device.name} {device.is_default && '(默认)'}
                   </SelectItem>
                 ))}
               </SelectContent>
