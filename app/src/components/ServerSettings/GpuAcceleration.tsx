@@ -236,7 +236,7 @@ export function GpuAcceleration() {
           ) : (
             <>
               <div className="text-sm font-medium">CPU</div>
-              <div className="text-sm text-muted-foreground">No GPU acceleration available</div>
+              <div className="text-sm text-muted-foreground">无 GPU 加速</div>
             </>
           )}
         </div>
@@ -250,15 +250,15 @@ export function GpuAcceleration() {
               <div className="flex items-center gap-2 p-3 rounded-lg bg-primary/5 border">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 <span className="text-sm">
-                  {restartPhase === 'stopping' && 'Stopping server...'}
-                  {restartPhase === 'waiting' && 'Restarting server...'}
+                  {restartPhase === 'stopping' && '正在停止服务器...'}
+                  {restartPhase === 'waiting' && '正在重启服务器...'}
                   {restartPhase === 'ready' && 'Server restarted successfully!'}
                 </span>
               </div>
             ) : (
               <div className="space-y-3">
                 <p className="text-sm text-muted-foreground">
-                  Running with CUDA GPU acceleration. Switch back to CPU if needed (you can
+                  正在使用 CUDA GPU 加速运行. 如需切换回 CPU (you can
                   re-download later).
                 </p>
                 <Button onClick={handleSwitchToCpu} variant="outline" className="w-full" size="sm">
@@ -315,8 +315,8 @@ export function GpuAcceleration() {
               <div className="flex items-center gap-2 p-3 rounded-lg bg-primary/5 border">
                 <Loader2 className="h-4 w-4 animate-spin" />
                 <span className="text-sm">
-                  {restartPhase === 'stopping' && 'Stopping server...'}
-                  {restartPhase === 'waiting' && 'Restarting server...'}
+                  {restartPhase === 'stopping' && '正在停止服务器...'}
+                  {restartPhase === 'waiting' && '正在重启服务器...'}
                   {restartPhase === 'ready' && 'Server restarted successfully!'}
                 </span>
               </div>
@@ -337,7 +337,7 @@ export function GpuAcceleration() {
                 {!cudaAvailable && (
                   <div className="space-y-3">
                     <p className="text-sm text-muted-foreground">
-                      Download the CUDA backend (~2.4 GB) for NVIDIA GPU acceleration. Requires an
+                      下载 CUDA 后端 (~2.4 GB) 以启用 NVIDIA GPU 加速. Requires an
                       NVIDIA GPU with CUDA support.
                     </p>
                     <Button onClick={handleDownload} className="w-full" size="sm">
@@ -356,7 +356,7 @@ export function GpuAcceleration() {
                     </p>
                     <Button onClick={handleRestart} className="w-full" size="sm">
                       <RotateCw className="h-4 w-4 mr-2" />
-                      Switch to CUDA Backend
+                      切换到 CUDA 后端
                     </Button>
                   </div>
                 )}

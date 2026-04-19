@@ -23,12 +23,12 @@ export function UpdateStatus() {
   return (
     <Card role="region" aria-label="App Updates" tabIndex={0}>
       <CardHeader>
-        <CardTitle>App Updates</CardTitle>
+        <CardTitle>应用更新</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex items-center justify-between">
           <div className="space-y-1">
-            <div className="text-sm font-medium">Current Version</div>
+            <div className="text-sm font-medium">当前版本</div>
             <div className="text-sm text-muted-foreground">
               v{currentVersion}
               {isDev ? ' (dev)' : ''}
@@ -42,21 +42,21 @@ export function UpdateStatus() {
               size="sm"
             >
               <RefreshCw className={`h-4 w-4 mr-2 ${status.checking ? 'animate-spin' : ''}`} />
-              Check for Updates
+              检查更新
             </Button>
           )}
         </div>
 
         {isDev ? (
           <div className="text-sm text-muted-foreground">
-            Auto-updates are disabled in development mode.
+            开发模式下自动更新已禁用。
           </div>
         ) : (
           <>
             {status.checking && (
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <RefreshCw className="h-4 w-4 animate-spin" />
-                Checking for updates...
+                正在检查更新...
               </div>
             )}
 
@@ -71,14 +71,14 @@ export function UpdateStatus() {
               <div className="space-y-3 p-4 border rounded-lg bg-primary/5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="font-semibold">Update Available</div>
-                    <div className="text-sm text-muted-foreground">Version {status.version}</div>
+                    <div className="font-semibold">有可用更新</div>
+                    <div className="text-sm text-muted-foreground">版本 {status.version}</div>
                   </div>
-                  <Badge>New</Badge>
+                  <Badge>新</Badge>
                 </div>
                 <Button onClick={downloadAndInstall} className="w-full" size="sm">
                   <Download className="h-4 w-4 mr-2" />
-                  Download Update
+                  下载更新
                 </Button>
               </div>
             )}
@@ -88,7 +88,7 @@ export function UpdateStatus() {
                 <div className="flex items-center justify-between text-sm">
                   <div className="flex items-center gap-2">
                     <Download className="h-4 w-4" />
-                    Downloading update...
+                    正在下载更新...
                   </div>
                   {status.downloadProgress !== undefined && (
                     <span className="text-muted-foreground">{status.downloadProgress}%</span>
@@ -110,26 +110,25 @@ export function UpdateStatus() {
               <div className="space-y-3 p-4 border rounded-lg bg-accent/30 border-accent/50">
                 <div className="flex items-center gap-2">
                   <div>
-                    <div className="font-semibold">Update Ready to Install</div>
+                    <div className="font-semibold">更新已准备好安装</div>
                     <div className="text-sm text-muted-foreground">
-                      Version {status.version} has been downloaded
+                      版本 {status.version} 已下载
                     </div>
                   </div>
                 </div>
                 <div className="text-sm text-muted-foreground">
-                  The app needs to restart to complete the installation. You can do this now or
-                  later at your convenience.
+                  应用需要重启以完成安装。你可以现在重启或稍后进行。
                 </div>
                 <Button onClick={restartAndInstall} className="w-full" size="sm">
                   <RefreshCw className="h-4 w-4 mr-2" />
-                  Restart Now
+                  立即重启
                 </Button>
               </div>
             )}
 
             {!status.available && !status.checking && !status.error && (
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                You're up to date
+                已是最新版本
               </div>
             )}
           </>

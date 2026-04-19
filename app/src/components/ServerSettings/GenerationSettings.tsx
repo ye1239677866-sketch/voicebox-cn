@@ -16,9 +16,9 @@ export function GenerationSettings() {
   return (
     <Card role="region" aria-label="Generation Settings" tabIndex={0}>
       <CardHeader>
-        <CardTitle>Generation Settings</CardTitle>
+        <CardTitle>生成设置</CardTitle>
         <CardDescription>
-          Controls for long text generation. These settings apply to all engines.
+          长文本生成控制。这些设置适用于所有引擎。
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -26,10 +26,10 @@ export function GenerationSettings() {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <label htmlFor="maxChunkChars" className="text-sm font-medium leading-none">
-                Auto-chunking limit
+                自动分块限制
               </label>
               <span className="text-sm tabular-nums text-muted-foreground">
-                {maxChunkChars} chars
+                {maxChunkChars} 字符
               </span>
             </div>
             <Slider
@@ -42,18 +42,17 @@ export function GenerationSettings() {
               aria-label="Auto-chunking character limit"
             />
             <p className="text-sm text-muted-foreground">
-              Long text is split into chunks at sentence boundaries before generating. Lower values
-              can improve quality for long outputs.
+              长文本在生成前会在句子边界处分块。较低的值可以提高长输出的质量。
             </p>
           </div>
 
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <label htmlFor="crossfadeMs" className="text-sm font-medium leading-none">
-                Chunk crossfade
+                分块交叉淡入淡出
               </label>
               <span className="text-sm tabular-nums text-muted-foreground">
-                {crossfadeMs === 0 ? 'Cut' : `${crossfadeMs}ms`}
+                {crossfadeMs === 0 ? '切断' : `${crossfadeMs}ms`}
               </span>
             </div>
             <Slider
@@ -66,7 +65,7 @@ export function GenerationSettings() {
               aria-label="Chunk crossfade duration"
             />
             <p className="text-sm text-muted-foreground">
-              Blends audio between chunks to smooth transitions. Set to 0 for a hard cut.
+              在分块之间混合音频以平滑过渡。设为 0 表示硬切。
             </p>
           </div>
 
@@ -82,10 +81,10 @@ export function GenerationSettings() {
                 htmlFor="normalizeAudio"
                 className="text-sm font-medium leading-none cursor-pointer"
               >
-                Normalize audio
+                音频标准化
               </label>
               <p className="text-sm text-muted-foreground">
-                Adjusts output volume to a consistent level across generations.
+                将输出音量调整到各次生成的一致水平。
               </p>
             </div>
           </div>
@@ -102,10 +101,10 @@ export function GenerationSettings() {
                 htmlFor="autoplayOnGenerate"
                 className="text-sm font-medium leading-none cursor-pointer"
               >
-                Autoplay on generate
+                生成后自动播放
               </label>
               <p className="text-sm text-muted-foreground">
-                Automatically play audio when a generation completes.
+                生成完成后自动播放音频。
               </p>
             </div>
           </div>
